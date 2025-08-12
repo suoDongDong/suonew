@@ -1,0 +1,10 @@
+/workspace/src/main/java/com/example/student/StudentApplication.java
+/workspace/src/main/java/com/example/student/controller/StudentController.java
+/workspace/src/main/java/com/example/student/mapper/StudentMapper.java
+/workspace/src/main/java/com/example/student/model/entity/StudentDO.java
+/workspace/src/main/java/com/example/student/model/request/StudentCreateRequest.java
+/workspace/src/main/java/com/example/student/model/request/StudentUpdateRequest.java
+/workspace/src/main/java/com/example/student/model/response/PageResult.java
+/workspace/src/main/java/com/example/student/model/response/StudentVO.java
+/workspace/src/main/java/com/example/student/service/StudentService.java
+/workspace/src/main/java/com/example/student/service/impl/StudentServiceImpl.java
