@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.student.mapper.StudentMapper">
+
+    <resultMap id="StudentResultMap" type="com.example.student.model.entity.StudentDO">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="sex" property="sex" />
+        <result column="birthday" property="birthday" />
+        <result column="description" property="description" />
+        <result column="creator" property="creator" />
+        <result column="create_time" property="createTime" />
+        <result column="updater" property="updater" />
+        <result column="update_time" property="updateTime" />
+        <result column="deleted" property="deleted" />
+        <result column="tenant_id" property="tenantId" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, sex, birthday, description, creator, create_time, updater, update_time, deleted, tenant_id
+    </sql>
+
+    <select id="selectPage" resultMap="StudentResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM `student`
+        WHERE `deleted` = b'0'
+        ORDER BY id DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(1)
+        FROM `student`
+        WHERE `deleted` = b'0'
+    </select>
+
+    <insert id="insert" parameterType="com.example.student.model.entity.StudentDO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `student` (
+            `name`, `sex`, `birthday`, `description`, `creator`, `updater`, `deleted`, `tenant_id`
+        ) VALUES (
+            #{name}, #{sex}, #{birthday}, #{description}, #{creator}, #{updater}, #{deleted}, #{tenantId}
+        )
+    </insert>
+
+    <update id="updateById" parameterType="com.example.student.model.entity.StudentDO">
+        UPDATE `student`
+        <set>
+            <if test="name != null">`name` = #{name},</if>
+            <if test="sex != null">`sex` = #{sex},</if>
+            <if test="birthday != null">`birthday` = #{birthday},</if>
+            <if test="description != null">`description` = #{description},</if>
+            <if test="updater != null">`updater` = #{updater},</if>
+        </set>
+        WHERE `id` = #{id}
+    </update>
+
+</mapper>
